@@ -1,108 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Portfolio</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Razal A — Digital Portfolio</title>
+  <meta name="description" content="Portfolio of Razal A — BCA student at JCT College of Arts and Science. Skills: Communication, AI, Data Science." />
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #333;
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#60a5fa;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+      --radius:14px;
+      --gap:18px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
     }
-    header {
-      background: #0077ff;
-      color: white;
-      padding: 20px;
-      text-align: center;
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1000px 400px at 10% 10%, rgba(96,165,250,0.06), transparent 10%),
+        linear-gradient(180deg, #071028 0%, #081526 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 18px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap:24px;
+      font-size:16px;
+      line-height:1.45;
     }
-    nav {
-      background: #005fcc;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 10px;
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:var(--gap);
+      align-items:start;
     }
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      cursor: pointer;
+
+    /* Sidebar card */
+    .sidebar{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+      position:sticky;
+      top:32px;
+      height:fit-content;
     }
-    section {
-      display: none;
-      padding: 40px;
-      max-width: 800px;
-      margin: auto;
+
+    .avatar{
+      width:90px;
+      height:90px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--accent), #7c3aed);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:28px;
+      color:#06202e;
+      margin-bottom:14px;
+      box-shadow: 0 6px 18px rgba(12,20,40,0.5);
     }
-    section.active {
-      display: block;
+
+    h1.name{
+      margin:0 0 6px 0;
+      font-size:20px;
     }
-    .card {
-      background: white;
-      padding: 20px;
-      margin: 20px 0;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    p.muted{color:var(--muted); margin:0 0 12px 0; font-size:14px}
+
+    .info{font-size:14px; color:#cfe6ff}
+    .info small{display:block;color:var(--muted);font-size:12px}
+
+    .skills{
+      margin-top:14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
     }
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #0077ff;
-      color: white;
-      margin-top: 40px;
+    .skill{
+      background:var(--glass);
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:13px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Main content */
+    .main{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    header.top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .headline{ font-size:18px; margin:0}
+    .sub{ color:var(--muted); font-size:13px; margin:0}
+
+    section{margin-top:18px}
+    section h2{
+      margin:0 0 10px 0;
+      font-size:16px;
+      border-left:3px solid var(--accent);
+      padding-left:10px;
+    }
+    .about p{margin:0;color:#dbeeff}
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+      margin-top:8px;
+    }
+    .project{
+      background:rgba(255,255,255,0.02);
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .project h3{margin:0 0 8px 0;font-size:14px}
+    .project p{margin:0;color:var(--muted);font-size:13px}
+
+    .edu, .contact-list {display:flex;flex-direction:column;gap:10px}
+    .meta {color:var(--muted); font-size:13px}
+
+    /* Contact form */
+    .contact-form{
+      display:grid;
+      gap:8px;
+      margin-top:8px;
+    }
+    input, textarea{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      padding:10px;
+      border-radius:8px;
+      color:inherit;
+      font:inherit;
+      resize:vertical;
+    }
+    button.cta{
+      background:linear-gradient(90deg,var(--accent),#7c3aed);
+      color:#042033;
+      padding:10px 14px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 8px 20px rgba(96,165,250,0.08);
+    }
+    button.cta:active{transform:translateY(1px)}
+    .muted-note{color:var(--muted);font-size:13px;margin-top:8px}
+
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr; padding-bottom:40px}
+      .sidebar{position:relative; top:0}
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>My Portfolio</h1>
-    <p>Welcome to my personal website</p>
-  </header>
+  <div class="container" role="main">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Profile summary">
+      <div class="avatar" aria-hidden="true">RA</div>
+      <h1 class="name">Razal A</h1>
+      <p class="muted">BCA — JCT College of Arts and Science</p>
 
-  <nav>
-    <a onclick="showSection('about')">About</a>
-    <a onclick="showSection('projects')">Projects</a>
-    <a onclick="showSection('contact')">Contact</a>
-  </nav>
+      <div class="info" aria-label="contact information">
+        <div class="contact-list">
+          <div><small>Address</small><div class="meta">123, MG Road, Chennai, Tamil Nadu, India</div></div>
+          <div><small>Phone</small><div class="meta">+91 98765 43210</div></div>
+          <div><small>Email</small><div class="meta">razal.a@example.com</div></div>
+        </div>
+      </div>
 
-  <section id="about" class="active">
-    <h2>About Me</h2>
-    <div class="card">
-      <p>Hello! I'm a web developer passionate about building clean and interactive websites.</p>
-    </div>
-  </section>
+      <div style="margin-top:14px;">
+        <small style="color:var(--muted)">Skills</small>
+        <div class="skills" aria-label="skills list">
+          <span class="skill">Communication</span>
+          <span class="skill">AI</span>
+          <span class="skill">Data Science</span>
+          <span class="skill">Python</span>
+          <span class="skill">SQL</span>
+        </div>
+      </div>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="card">
-      <h3>Project 1</h3>
-      <p>A simple website built using HTML, CSS, and JavaScript.</p>
-    </div>
-    <div class="card">
-      <h3>Project 2</h3>
-      <p>An interactive dashboard showcasing data visualizations.</p>
-    </div>
-  </section>
+      <div style="margin-top:14px;">
+        <small style="color:var(--muted)">Quick links</small>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <a href="#projects" style="text-decoration:none;color:var(--accent);font-weight:600">Projects</a>
+          <a href="#contact" style="text-decoration:none;color:var(--accent);font-weight:600">Contact</a>
+        </div>
+      </div>
+    </aside>
 
-  <section id="contact">
-    <h2>Contact Me</h2>
-    <div class="card">
-      <p>Email: example@email.com</p>
-      <p>Phone: +123456789</p>
-    </div>
-  </section>
+    <!-- Main -->
+    <div class="main">
+      <header class="top">
+        <div>
+          <p class="headline">Hello — I'm <strong>Razal</strong>, a BCA student focused on AI & Data Science.</p>
+          <p class="sub">I combine strong communication skills with practical data projects to build insights and simple ML solutions.</p>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;color:var(--muted)">Location</div>
+          <div style="font-weight:600">Chennai, Tamil Nadu</div>
+        </div>
+      </header>
 
-  <footer>
-    <p>© 2025 My Portfolio. All rights reserved.</p>
-  </footer>
+      <section class="about" id="about">
+        <h2>About</h2>
+        <p>
+          I'm pursuing a Bachelor of Computer Applications at JCT College of Arts and Science. I enjoy exploring machine learning, data visualization, and writing clear reports that non-technical stakeholders can act on. I also practice effective communication through presentations and collaborative projects.
+        </p>
+      </section>
 
-  <script>
-    function showSection(id) {
-      let sections = document.querySelectorAll("section");
-      sections.forEach(sec => sec.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-    }
-  </script>
-</body>
-</html>
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects" role="list">
+          <article class="project" role="listitem">
+            <h3>Student Performance Predictor</h3>
+            <p>Built a regression model to predict student scores using attendance & assignment data. Tools: Python (pandas, scikit-learn), Matplotlib.</p>
+          </article>
+
+          <article class="project" role="listitem">
+            <h3>Movie Sentiment Dashboard</h3>
+            <p>Analyzed user reviews and created an interactive dashboard showcasing sentiment trends. Tools: Python, NLP basics, Plotly.</p>
+          </article>
+
+          <article class="project" role="listitem">
+            <h3>Data Cleaning Toolkit</h3>
+            <p>A small library of reusable functions for cleaning messy CSV datasets and standardizing formats.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="education" aria-label="education">
+        <h2>Education</h2>
+        <div class="edu">
+          <div>
+            <strong>Bachelor of Computer Applications (BCA)</strong>
+            <div class="meta">JCT College of Arts and Science — Chennai</div>
+            <div class="meta">Expected graduation: 2026</div>
+          </
